@@ -11,7 +11,7 @@ permissions:
   id-token: write
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -23,7 +23,7 @@ jobs:
         with:
           hugo-version: latest
 
-      - name: Build
+      - name: Build site
         run: hugo
 
       - name: Setup Pages
@@ -34,5 +34,14 @@ jobs:
         with:
           path: ./public
 
-      - name: Deploy
+  deploy:
+    needs: build
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+
+    steps:
+      - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v4
